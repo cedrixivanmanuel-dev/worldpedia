@@ -1,0 +1,59 @@
+/* =========================================================
+   css/extras.css: motion, mobile menu, light-mode menu bar, quotation marks, flag image
+   Load order: 6 of 6. In CSS the LAST rule wins, so keep the <link> order in index.html.
+   ========================================================= */
+
+/* ===== Subtle motion (added) ===== */
+@keyframes drift { from { transform: translate(0, 0) rotate(0); } to { transform: translate(16px, -30px) rotate(10deg); } }
+
+/* buttons: a small lift on hover, a small press on click */
+.btn, .search-form button, .controls button { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, opacity .2s ease; }
+.btn:hover:not(:disabled), .search-form button:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.btn:active:not(:disabled), .search-form button:active { transform: scale(.97); }
+.option { transition: transform .15s ease, border-color .2s ease; }
+.option:hover:not(:disabled) { transform: translateX(3px); }
+.flashcard { transition: transform .15s ease; } .flashcard:hover { transform: scale(1.01); }
+
+/* quiet floating decorations */
+/* The background layer for the floating emojis made by script.js. pointer-events: none lets clicks pass through it. */
+.ambient { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.ambient span { position: absolute; opacity: .08; animation: drift 14s ease-in-out infinite alternate; }
+.float-deco span { opacity: .2; animation-duration: 8s; }
+.float-deco span:nth-child(6) { left: 3%; top: 55%; animation-delay: 1.5s; } .float-deco span:nth-child(7) { right: 3%; top: 48%; animation-delay: 2.5s; }
+.float-deco span:nth-child(8) { left: 26%; top: 6%; animation-delay: 3.5s; } .float-deco span:nth-child(9) { right: 26%; bottom: 4%; animation-delay: .5s; }
+.float-deco span:nth-child(10) { left: 38%; bottom: 3%; animation-delay: 4.5s; }
+
+/* Secondary buttons: light text in dark mode, dark text in light mode */
+body.dark .btn.secondary { color: var(--text); }
+
+/* ===== Mobile navigation menu (the original header and nav look is kept) ===== */
+/* MOBILE MENU: the Menu button is hidden on large screens and shown by the media query below (700px or smaller). */
+.nav-toggle { display: none; }
+@media (max-width: 700px) {
+  .main-nav { flex-direction: column; align-items: stretch; padding-left: 0; padding-right: 0; gap: 0; }
+  .nav-toggle { display: block; width: 100%; text-align: left; padding: 12px 16px; border-radius: 0; }
+  .main-nav > :not(.nav-toggle) { display: none; text-align: left; padding: 12px 16px; border-radius: 0; border-top: 1px solid var(--border); }
+  .main-nav.open > :not(.nav-toggle) { display: block; }
+}
+
+/* ===== Light mode only: blue navigation bar, white fill on hover ===== */
+/* Light mode only: the menu bar becomes blue. :not(.dark) means the body does not have the dark class. */
+body:not(.dark) .main-nav { background: var(--accent); border-bottom-color: var(--accent); }
+body:not(.dark) .main-nav a, body:not(.dark) .main-nav button { color: #fff; }
+body:not(.dark) .main-nav a:not(.active)::before, body:not(.dark) .main-nav button::before { background: #fff; }
+body:not(.dark) .main-nav a:not(.active):hover, body:not(.dark) .main-nav button:hover { color: var(--accent); }
+body:not(.dark) .main-nav a.active::before { background: #1f4fb0; }
+@media (max-width: 700px) { body:not(.dark) .main-nav > :not(.nav-toggle) { border-top-color: rgba(255,255,255,.35); } }
+
+/* Thought of the Day: double quotation marks at the start and the end */
+.thought { max-width: 600px; padding: 0 16px; }
+/* ::before and ::after add decoration (the quotation marks) without extra HTML. */
+.thought p::before, .thought p::after { color: var(--accent); font-size: 2.4rem; line-height: 0; vertical-align: -0.4rem; }
+.thought p::before { content: "\201C"; margin-right: 4px; }
+.thought p::after { content: "\201D"; margin-left: 4px; }
+.thought .link-btn { margin-top: 6px; }
+
+/* Philippine flag image (used instead of the flag emoji) */
+/* Size and style of the Philippine flag image so it matches the emoji icons next to it. */
+.flag { height: 1em; width: auto; vertical-align: -0.12em; border: 1px solid rgba(0,0,0,.2); border-radius: 2px; }
+.featured-icon .flag { height: .7em; }

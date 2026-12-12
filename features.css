@@ -1,0 +1,74 @@
+/* =========================================================
+   css/features.css: responsive rules, homepage search, smooth theme change, infobox, contents, citations, back to top
+   Load order: 4 of 6. In CSS the LAST rule wins, so keep the <link> order in index.html.
+   ========================================================= */
+
+/* ===== Responsive ===== */
+/* A media query applies its rules only when the screen matches the condition, here 800px wide or smaller (tablets and phones). */
+@media (max-width: 800px) {
+  .article-layout { grid-template-columns: 1fr; }
+  .sidebar { order: -1; }
+  .figure { float: none; width: 100%; margin: 0 0 12px; }
+  .search-form { max-width: none; flex-basis: 100%; }
+}
+
+/* ===== Homepage search (outside the media query so it works on every screen) ===== */
+body.is-home .site-header .search-form { display: none; }
+.hero-search { margin: 18px auto 0; max-width: 520px; flex: none; }
+.hero-search input { padding: 12px 14px; font-size: 1rem; }
+.hero-search button { padding: 12px 20px; }
+
+/* ===== Smooth theme change (class is only on while switching) ===== */
+/* Only active for half a second while switching theme (the class is added and removed by script.js), to fade the colors smoothly. */
+body.theme-anim, body.theme-anim * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+.icon-btn { transition: transform .4s ease; }
+.icon-btn:hover { transform: rotate(20deg); }
+.icon-btn:active { transform: rotate(180deg) scale(.9); }
+
+/* ===== Added features ===== */
+/* Card hover + whole card clickable */
+.card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.article-card { position: relative; }
+/* TRICK: a pseudo-element stretched over the whole card (inset: 0) makes the entire card clickable,
+   even though only the title is a link. */
+.article-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.article-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+.card-icon { font-size: 1.8rem; line-height: 1; margin-bottom: 6px; }
+.empty { color: var(--muted); font-style: italic; }
+
+/* Featured article with image */
+.featured-card { display: flex; gap: 18px; align-items: center; }
+.featured-icon { font-size: 4.5rem; flex: none; }
+.featured-card .btn:hover { text-decoration: none; opacity: .9; }
+
+/* Infobox (reuses the .figure float; table inside) */
+.infobox { width: 250px; text-align: left; }
+.infobox .info-title { font-family: system-ui, Arial, sans-serif; font-weight: bold; text-align: center; font-size: 1rem; background: var(--bg); padding: 4px; margin-bottom: 4px; }
+.infobox .pic { text-align: center; }
+.infobox .cap { text-align: center; margin-bottom: 8px; }
+.infobox table { width: 100%; border-collapse: collapse; font-family: system-ui, Arial, sans-serif; }
+.infobox th, .infobox td { padding: 4px 6px; border-top: 1px solid var(--border); vertical-align: top; }
+.infobox th { width: 40%; text-align: left; }
+
+/* Table of contents highlight + sticky box */
+.sidebar [data-jump].current { font-weight: bold; color: var(--text); }
+/* sticky keeps the Contents box visible while the reader scrolls the article. */
+.sidebar .box:first-child { position: sticky; top: 10px; }
+
+/* Numbered citations and reference flash */
+.cite { font-size: 0.75rem; font-family: system-ui, Arial, sans-serif; }
+.references li { padding: 2px 4px; border-radius: 4px; transition: background-color .4s ease; }
+.references li.flash { background: var(--surface); outline: 2px solid var(--accent); }
+
+/* Back to top */
+/* Back to top button: fixed to the screen corner. It is invisible until script.js adds the class show. */
+.to-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.3rem; box-shadow: 0 2px 8px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease, visibility .3s; z-index: 50; }
+body.dark .to-top { color: #101418; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { opacity: .85; }
+
+@media (max-width: 800px) {
+  .infobox { width: 100%; }
+  .featured-card { flex-direction: column; text-align: center; }
+  .sidebar .box:first-child { position: static; }
+}

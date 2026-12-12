@@ -1,0 +1,24 @@
+/* =========================================================
+   css/quiz-flashcards.css: flashcards and the Mini Knowledge Test (including the explanation box)
+   Load order: 3 of 6. In CSS the LAST rule wins, so keep the <link> order in index.html.
+   ========================================================= */
+
+/* ===== Flashcards & quiz ===== */
+.flash-wrap { max-width: 520px; margin: 20px auto; text-align: center; }
+/* The flashcard box. The class flipped (added by JavaScript) changes it to the filled color to show the answer side. */
+.flashcard { height: 220px; border: 2px solid var(--accent); background: var(--surface); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 20px; font-size: 1.3rem; cursor: pointer; user-select: none; }
+.flashcard.flipped { background: var(--accent); color: #fff; }
+body.dark .flashcard.flipped { color: #101418; }
+.controls { display: flex; justify-content: center; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+/* QUIZ STYLES: the box, the option buttons, and the colors for right (green) and wrong (red) answers. */
+.quiz-box { max-width: 640px; margin: 20px auto; }
+/* Each answer option is a full-width button. */
+.option { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 8px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 1rem; }
+.option:hover:not(:disabled) { border-color: var(--accent); }
+/* script.js adds the class correct to the right answer and wrong to a mistaken pick. */
+.option.correct { border-color: var(--good); background: var(--good); color: #fff; }
+.option.wrong { border-color: var(--bad); background: var(--bad); color: #fff; }
+.feedback { font-weight: bold; min-height: 1.5em; }
+.score { font-size: 2.4rem; text-align: center; }
+/* The box that explains the right answer after a wrong pick. The left border uses the accent color, so it matches both themes. */
+.explanation { margin: 8px 0 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 6px; }

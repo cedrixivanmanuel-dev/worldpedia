@@ -1,0 +1,64 @@
+/* =========================================================
+   css/base.css: colors (light and dark variables), header, menu, page container, footer
+   Load order: 1 of 6. In CSS the LAST rule wins, so keep the <link> order in index.html.
+   ========================================================= */
+
+/* ===== Theme colors (light is default) ===== */
+/* CSS VARIABLES: colors are defined once here and used everywhere with var(--name).
+   Changing a color in this one place changes the whole website. */
+:root {
+  --bg: #ffffff; --surface: #f8f9fa; --text: #202122; --muted: #54595d;
+  --link: #0645ad; --border: #c8ccd1; --accent: #36c; --good: #14866d; --bad: #d33;
+}
+/* When <body> has the class dark (added by the theme button in script.js) these values replace the ones above. */
+body.dark {
+  --bg: #101418; --surface: #1b2128; --text: #e4e6e8; --muted: #a2a9b1;
+  --link: #6ea8fe; --border: #3a424b; --accent: #6ea8fe; --good: #4cc9a4; --bad: #ff7b7b;
+}
+/* border-box makes width include padding and border, so sizes are easier to predict. */
+* { box-sizing: border-box; }
+/* Page background, text color and the default font. Georgia is the serif font; headings and buttons use system-ui below. */
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Georgia, "Times New Roman", serif; line-height: 1.6; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, .logo, nav, button, input { font-family: system-ui, Arial, sans-serif; }
+
+/* ===== Header ===== */
+/* FLEXBOX: display: flex puts the theme button, logo and search box in one row. flex-wrap lets them drop to a new line on small screens. */
+.site-header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px max(16px, calc((100% - 1100px) / 2 + 16px)); border-bottom: 1px solid var(--border); }
+.logo { font-size: 1.7rem; font-weight: 700; color: var(--text); font-family: Georgia, serif; }
+.logo span { color: var(--accent); font-style: italic; }
+.logo:hover { text-decoration: none; }
+.icon-btn { font-size: 1.3rem; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; width: 42px; height: 42px; cursor: pointer; }
+/* margin-left: auto pushes the search form to the right side of the header. */
+.search-form { margin-left: auto; display: flex; gap: 6px; flex: 1 1 260px; max-width: 440px; }
+.search-form input { flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+button { cursor: pointer; }
+/* The main button style. Other button types (.secondary, .light) change only a few of these values. */
+.search-form button, .btn { padding: 8px 14px; background: var(--accent); color: #fff; border: 0; border-radius: 4px; font-size: 0.95rem; }
+body.dark .search-form button, body.dark .btn { color: #101418; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+/* ===== Nav ===== */
+/* Menu bar. The a::before rules below draw a colored layer that grows from the middle on hover (scaleX from 0 to 1). */
+.main-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; align-items: center; padding: 10px max(16px, calc((100% - 1100px) / 2 + 16px)); background: var(--surface); border-bottom: 1px solid var(--border); }
+.main-nav a, .main-nav button {
+  position: relative; overflow: hidden; z-index: 0;
+  padding: 8px 16px; border-radius: 8px; border: 0; background: none;
+  font-size: 0.95rem; font-weight: 600; color: var(--text); text-decoration: none;
+  transition: color .3s ease;
+}
+/* the fill grows from the middle to the left and right */
+.main-nav a::before, .main-nav button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--accent); border-radius: 8px;
+  transform: scaleX(0); transform-origin: center; transition: transform .35s ease;
+}
+.main-nav a:hover::before, .main-nav button:hover::before, .main-nav a.active::before { transform: scaleX(1); }
+.main-nav a:hover, .main-nav button:hover, .main-nav a.active { color: #fff; text-decoration: none; }
+body.dark .main-nav a:hover, body.dark .main-nav button:hover, body.dark .main-nav a.active { color: #101418; }
+
+/* Keeps content in a centered column no wider than 1100px. */
+.container { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; min-height: 60vh; }
+.site-footer { border-top: 1px solid var(--border); padding: 16px; text-align: center; color: var(--muted); font-size: 0.85rem; background: var(--surface); }

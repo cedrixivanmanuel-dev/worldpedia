@@ -1,0 +1,54 @@
+/* =========================================================
+   css/home.css: the home page: hero, Did You Know, On This Day, challenge, thought, explore cards
+   Load order: 5 of 6. In CSS the LAST rule wins, so keep the <link> order in index.html.
+   ========================================================= */
+
+/* ===== Homepage + new pages (added) ===== */
+/* Makes anchor and scrollIntoView jumps scroll smoothly. */
+html { scroll-behavior: smooth; }
+.hero { position: relative; overflow: hidden; padding: 36px 10px 28px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; }
+.hero h1 em { color: var(--accent); }
+.hero > *:not(.float-deco) { position: relative; z-index: 1; }
+.float-deco span { position: absolute; font-size: 2rem; opacity: .25; animation: float 6s ease-in-out infinite; }
+.float-deco span:nth-child(1) { left: 6%; top: 18%; } .float-deco span:nth-child(2) { right: 8%; top: 12%; animation-delay: 1s; }
+.float-deco span:nth-child(3) { left: 14%; bottom: 10%; animation-delay: 2s; } .float-deco span:nth-child(4) { right: 16%; bottom: 14%; animation-delay: 3s; }
+.float-deco span:nth-child(5) { left: 48%; top: 4%; animation-delay: 4s; }
+/* An animation named float: moves an element up and down. It is used by .float-deco in the hero section. */
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.start-btn { margin-top: 16px; padding: 10px 22px; font-size: 1rem; }
+.subtitle { margin-top: -10px; color: var(--muted); }
+.featured-icon { font-size: 7rem; }
+
+.dyk { background: var(--accent); color: #fff; border-radius: 12px; padding: 20px 24px; margin: 24px 0; text-align: center; }
+body.dark .dyk { color: #101418; }
+.dyk h2 { margin: 0 0 8px; } .dyk p { font-size: 1.2rem; margin: 0 0 12px; }
+.dyk a { color: inherit; text-decoration: underline; font-weight: bold; }
+.btn.light { background: rgba(255,255,255,.9); color: #1a3a8a; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.otd h2, .challenge h2 { margin-top: 0; }
+.otd { border-left: 4px solid var(--accent); padding-left: 16px; }
+.otd-date { font-weight: bold; color: var(--accent); margin: 0; font-family: system-ui, Arial, sans-serif; }
+.otd-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.otd-list li { display: flex; gap: 12px; margin-bottom: 12px; }
+.otd-list p { margin: 2px 0 0; font-size: .92rem; }
+.otd-year { font-family: system-ui, Arial, sans-serif; font-weight: bold; font-size: 1.2rem; color: var(--accent); min-width: 54px; }
+.challenge { border: 2px dashed var(--accent); border-radius: 12px; padding: 16px 20px; }
+.challenge-q { font-size: 1.1rem; font-weight: bold; }
+.thought { text-align: center; max-width: 640px; margin: 30px auto; }
+.thought p { font-size: 1.4rem; font-style: italic; margin: 0 0 6px; }
+.link-btn { background: none; border: 0; color: var(--link); font-size: .9rem; }
+.link-btn:hover { text-decoration: underline; }
+
+.explore-card { display: block; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 16px; color: var(--text); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.explore-card span { font-size: 2rem; }
+.explore-card h3 { margin: 6px 0; } .explore-card p { margin: 0; color: var(--muted); }
+.explore-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,.15); text-decoration: none; }
+
+@media (max-width: 800px) {
+  .two-col { grid-template-columns: 1fr; }
+  .float-deco span:nth-child(n+4) { display: none; }
+}
+/* Respect visitors who turned off animations in their system settings: all animations are disabled for them. */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
